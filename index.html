@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>Mono Café — Меню</title>
+<style>
+* { box-sizing: border-box; }
+body { margin:0; font-family: Arial,sans-serif; background:#f5f5f5; color:#222; }
+header { position:sticky; top:0; background:#fff; display:flex; justify-content:space-between; align-items:center; padding:20px 40px; box-shadow:0 4px 15px rgba(0,0,0,0.05); z-index:100; }
+header .top-logo { font-size:28px; font-weight:bold; letter-spacing:3px; }
+nav { display:flex; gap:25px; }
+nav a { text-decoration:none; color:#222; font-weight:500; position:relative; }
+nav a.active::after { content:""; position:absolute; bottom:-5px; left:0; width:100%; height:2px; background:#222; }
+.burger { display:none; font-size:28px; cursor:pointer; user-select:none; }
+.container { max-width:1200px; margin:0 auto; padding:60px 20px; }
+h1 { text-align:center; font-size:42px; margin-bottom:60px; }
+.cards { display:flex; gap:30px; justify-content:center; flex-wrap:wrap; }
+.card { background:white; width:340px; border-radius:20px; overflow:hidden; box-shadow:0 10px 30px rgba(0,0,0,0.08); transition:transform 0.3s ease; cursor:pointer; }
+.card:hover { transform:translateY(-6px); }
+.card img { width:100%; height:220px; object-fit:cover; }
+.card-content { padding:20px; text-align:center; }
+.menu-list { display:none; padding:20px; border-top:1px dashed #ccc; background:#fafafa; }
+.menu-list.active { display:block; }
+section { margin-top:100px; text-align:center; }
+section h2 { font-size:32px; margin-bottom:20px; }
+section p { max-width:600px; margin:auto; color:#555; }
+
+/* ===== АЛКОГОЛЬ ===== */
+.alc-btn{padding:18px 20px; border-radius:20px; margin-bottom:14px; font-size:18px; font-weight:600; cursor:pointer; transition:0.3s; text-align:left;}
+.wine{background:linear-gradient(135deg,#7b1e3a,#a83252); color:#fff;}
+.beer{background:linear-gradient(135deg,#c7902d,#e2b64a);}
+.vodka{background:linear-gradient(135deg,#dbe7f3,#f5f9ff);}
+.cognac{background:linear-gradient(135deg,#8b5a2b,#b47a3c); color:#fff;}
+.alc-btn:hover{transform:scale(1.02);}
+.sub{display:none; margin-top:12px; padding-left:10px;}
+.sub.active{display:block;}
+.sub-btn{background:#fff; padding:14px 16px; border-radius:16px; margin:10px 0; font-weight:600; cursor:pointer; border-left:5px solid #ccc;}
+.red{border-color:#8b1c2d;} .white{border-color:#d9c27c;} .spark{border-color:#cfae70;}
+.light{border-color:#f4c430;} .dark{border-color:#5a3e1b;}
+.classic{border-color:#9bb7d4;} .premium{border-color:#5f7ea8;}
+.vs{border-color:#a97142;} .vsop{border-color:#7b4b22;}
+.item{background:#fff; padding:12px 16px; border-radius:14px; margin:8px 0; display:flex; justify-content:space-between; align-items:center; box-shadow:0 6px 14px rgba(0,0,0,0.08); font-size:15px;}
+.price{font-weight:600;}
+.favorite{cursor:pointer; font-size:18px; color:#ccc; margin-left:8px;}
+.favorite.active{color:red;}
+.fav-item{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:#fff;
+  padding:12px 16px;
+  border-radius:14px;
+  margin:8px 0;
+  box-shadow:0 6px 14px rgba(0,0,0,0.08);
+  font-size:15px;
+}
+.fav-item .favorite{
+  color:red;
+}
+@media(max-width:900px){.burger{display:block;} nav{display:none; position:absolute; top:70px; right:20px; background:white; border-radius:15px; box-shadow:0 10px 30px rgba(0,0,0,0.15); padding:20px; flex-direction:column; gap:15px;} nav.active{display:flex;} .cards{flex-direction:column; align-items:center;}}
+</style>
+</head>
+<body>
+<header>
+<div class="top-logo">MONO CAFÉ</div>
+<nav id="main-nav">
+<a href="#menu">Меню</a>
+<a href="#about">Про нас</a>
+<a href="#hours">Графік</a>
+<a href="#contacts">Контакти</a>
+<a href="#favorites">Улюблене</a>
+</nav>
+<div class="burger" onclick="toggleMenu()">☰</div>
+</header>
+
+<div class="container">
+<h1 id="menu">Меню</h1>
+<div class="cards">
+
+<!-- ===== КАВА ===== -->
+<div class="card" onclick="toggleList('coffee')">
+<img src="https://res.cloudinary.com/dctjzqkxl/image/upload/v1768327463/c1b4bc85d92d3342967ba14a93c57935_qo2xh1.jpg" alt="Кава">
+<div class="card-content"><h3>Кава ☕</h3><p>Натисни, щоб переглянути</p></div>
+<div class="menu-list" id="coffee">
+<div class="item">Еспресо — 40 грн <span class="favorite" onclick="addFavorite(event,'Еспресо')">❤</span></div>
+<div class="item">Американо — 45 грн <span class="favorite" onclick="addFavorite(event,'Американо')">❤</span></div>
+<div class="item">Капучино — 55 грн <span class="favorite" onclick="addFavorite(event,'Капучино')">❤</span></div>
+<div class="item">Латте — 60 грн <span class="favorite" onclick="addFavorite(event,'Латте')">❤</span></div>
+</div>
+</div>
+
+<!-- ===== ДЕСЕРТИ ===== -->
+<div class="card" onclick="toggleList('desserts')">
+<img src="https://res.cloudinary.com/dctjzqkxl/image/upload/v1768306413/IMG_20250707_181148_273_t7mrrc.jpg" alt="Десерти">
+<div class="card-content"><h3>Десерти 🍰</h3><p>Натисни, щоб переглянути</p></div>
+<div class="menu-list" id="desserts">
+<div class="item">Чізкейк — 70 грн <span class="favorite" onclick="addFavorite(event,'Чізкейк')">❤</span></div>
+<div class="item">Тірамісу — 75 грн <span class="favorite" onclick="addFavorite(event,'Тірамісу')">❤</span></div>
+<div class="item">Шоколадний торт — 65 грн <span class="favorite" onclick="addFavorite(event,'Шоколадний торт')">❤</span></div>
+</div>
+</div>
+
+<!-- ===== НАПОЇ ===== -->
+<div class="card" onclick="toggleList('drinks')">
+<img src="https://res.cloudinary.com/dctjzqkxl/image/upload/v1768307072/istockphoto-1327337807-612x612_vz6qrw.jpg" alt="Напої">
+<div class="card-content"><h3>Напої 🧃</h3><p>Натисни, щоб переглянути</p></div>
+<div class="menu-list" id="drinks">
+<div class="item">Лимонад — 50 грн <span class="favorite" onclick="addFavorite(event,'Лимонад')">❤</span></div>
+<div class="item">Чай чорний — 35 грн <span class="favorite" onclick="addFavorite(event,'Чай чорний')">❤</span></div>
+<div class="item">Чай зелений — 35 грн <span class="favorite" onclick="addFavorite(event,'Чай зелений')">❤</span></div>
+<div class="item">Матча — 65 грн <span class="favorite" onclick="addFavorite(event,'Матча')">❤</span></div>
+</div>
+</div>
+
+<!-- ===== ОСНОВНІ СТРАВИ ===== -->
+<div class="card" onclick="toggleList('main')">
+<img src="https://res.cloudinary.com/dctjzqkxl/image/upload/v1768329403/97242484359e7febc49de82feaf2b23b_1_dkoqft.jpg" alt="Основні страви">
+<div class="card-content"><h3>Основні страви 🍽️</h3><p>Натисни, щоб переглянути</p></div>
+<div class="menu-list" id="main">
+<div class="item">Стейк курячий — 150 грн <span class="favorite" onclick="addFavorite(event,'Стейк курячий')">❤</span></div>
+<div class="item">Риба запечена — 180 грн <span class="favorite" onclick="addFavorite(event,'Риба запечена')">❤</span></div>
+</div>
+</div>
+<!-- ===== СУПИ ===== -->
+<div class="card" onclick="toggleList('soups')">
+<img src="https://res.cloudinary.com/dctjzqkxl/image/upload/v1768328853/d170a59d1f68fa136cc03af17e0d1fba_cpscuj.jpg" alt="Супи">
+<div class="card-content"><h3>Супи 🥣</h3><p>Натисни, щоб переглянути</p></div>
+<div class="menu-list" id="soups">
+<div class="item">Борщ — 90 грн <span class="favorite" onclick="addFavorite(event,'Борщ')">❤</span></div>
+<div class="item">Курячий суп — 80 грн <span class="favorite" onclick="addFavorite(event,'Курячий суп')">❤</span></div>
+</div>
+</div>
+
+<!-- ===== САЛАТИ ===== -->
+<div class="card" onclick="toggleList('salads')">
+<img src="https://res.cloudinary.com/dctjzqkxl/image/upload/v1768331119/c54a00fff901f6090171758bd1c5595c_wrbfku.jpg" alt="Салати">
+<div class="card-content"><h3>Салати 🥗</h3><p>Натисни, щоб переглянути</p></div>
+<div class="menu-list" id="salads">
+<div class="item">Цезар — 100 грн <span class="favorite" onclick="addFavorite(event,'Цезар')">❤</span></div>
+<div class="item">Грецький — 95 грн <span class="favorite" onclick="addFavorite(event,'Грецький')">❤</span></div>
+</div>
+</div>
+
+<!-- ===== М'ЯСО ===== -->
+<div class="card" onclick="toggleList('meat')">
+<img src="https://res.cloudinary.com/dctjzqkxl/image/upload/v1768327908/77007619df3c79ebac7059243d50d9d1_qrbs2y.jpg" alt="М'ясо">
+<div class="card-content"><h3>М'ясо 🥩</h3><p>Натисни, щоб переглянути</p></div>
+<div class="menu-list" id="meat">
+<div class="item">Стейк — 180 грн <span class="favorite" onclick="addFavorite(event,'Стейк')">❤</span></div>
+<div class="item">Шашлик — 150 грн <span class="favorite" onclick="addFavorite(event,'Шашлик')">❤</span></div>
+</div>
+</div>
+
+<!-- ===== ЗАКУСКИ ===== -->
+<div class="card" onclick="toggleList('snacks')">
+<img src="https://res.cloudinary.com/dctjzqkxl/image/upload/v1768329627/top-view-table-full-delicious-food-arrangement_23-2149141326_xxbe0e.webp" alt="Закуски">
+<div class="card-content"><h3>Закуски 🍤</h3><p>Натисни, щоб переглянути</p></div>
+<div class="menu-list" id="snacks">
+<div class="item">Креветки — 120 грн <span class="favorite" onclick="addFavorite(event,'Креветки')">❤</span></div>
+<div class="item">Круасани — 80 грн <span class="favorite" onclick="addFavorite(event,'Круасани')">❤</span></div>
+</div>
+</div>
+
+<!-- ===== ВИПІЧКА ===== -->
+<div class="card" onclick="toggleList('pastry')">
+<img src="https://res.cloudinary.com/dctjzqkxl/image/upload/v1768329450/7cda351fad281ee1ad819c502f0bd54e_ejec90.jpg" alt="Випічка">
+<div class="card-content"><h3>Випічка 🥐</h3><p>Натисни, щоб переглянути</p></div>
+<div class="menu-list" id="pastry">
+<div class="item">Штрудель — 70 грн <span class="favorite" onclick="addFavorite(event,'Штрудель')">❤</span></div>
+<div class="item">Пиріг яблучний — 65 грн <span class="favorite" onclick="addFavorite(event,'Пиріг яблучний')">❤</span></div>
+</div>
+</div>
+
+<!-- ===== БУРГЕРИ ===== -->
+<div class="card" onclick="toggleList('burger')">
+<img src="https://res.cloudinary.com/dctjzqkxl/image/upload/v1768421910/04bd169a45fb33d9f250f1af13be75b8_lg4pfd.jpg" alt="Бургери">
+<div class="card-content"><h3>Бургери 🍔</h3><p>Натисни, щоб переглянути</p></div>
+<div class="menu-list" id="burger">
+<div class="item">Класичний бургер — 120 грн <span class="favorite" onclick="addFavorite(event,'Класичний бургер')">❤</span></div>
+<div class="item">Чізбургер — 140 грн <span class="favorite" onclick="addFavorite(event,'Чізбургер')">❤</span></div>
+<div class="item">Бекон-бургер — 160 грн <span class="favorite" onclick="addFavorite(event,'Бекон-бургер')">❤</span></div>
+<div class="item">Вегетаріанський бургер — 130 грн <span class="favorite" onclick="addFavorite(event,'Вегетаріанський бургер')">❤</span></div>
+</div>
+</div>
+
+<!-- ===== АЛКОГОЛЬ ===== -->
+<div class="card">
+  <img src="https://res.cloudinary.com/dctjzqkxl/image/upload/v1768328435/ecc98db19d825615607a8c0a735bcb0b_wk4mij.jpg" alt="Алкоголь">
+  <div class="card-content" onclick="toggleList('alcohol')">
+    <h3>Алкоголь 🍷</h3>
+    <p>Натисни, щоб переглянути</p>
+  </div>
+  <div class="menu-list" id="alcohol">
+    <!-- Вино -->
+    <div class="alc-btn wine" onclick="toggleSub('wine')">Вино</div>
+    <div class="sub" id="wine">
+      <div class="sub-btn red" onclick="event.stopPropagation(); toggleSub('red')">Червоне</div>
+      <div class="sub" id="red">
+        <div class="item">Cabernet Sauvignon — 250 грн <span class="favorite" onclick="addFavorite(event,'Cabernet Sauvignon')">❤</span></div>
+        <div class="item">Merlot — 230 грн <span class="favorite" onclick="addFavorite(event,'Merlot')">❤</span></div>
+      </div>
+      <div class="sub-btn white" onclick="event.stopPropagation(); toggleSub('white')">Біле</div>
+      <div class="sub" id="white">
+        <div class="item">Chardonnay — 220 грн <span class="favorite" onclick="addFavorite(event,'Chardonnay')">❤</span></div>
+        <div class="item">Sauvignon Blanc — 210 грн <span class="favorite" onclick="addFavorite(event,'Sauvignon Blanc')">❤</span></div>
+      </div>
+      <div class="sub-btn spark" onclick="event.stopPropagation(); toggleSub('spark')">Ігристе</div>
+      <div class="sub" id="spark">
+        <div class="item">Prosecco — 300 грн <span class="favorite" onclick="addFavorite(event,'Prosecco')">❤</span></div>
+      </div>
+    </div>
+
+    <!-- Пиво -->
+    <div class="alc-btn beer" onclick="toggleSub('beer')">Пиво</div>
+    <div class="sub" id="beer">
+      <div class="sub-btn light" onclick="event.stopPropagation(); toggleSub('lightBeer')">Світле</div>
+      <div class="sub" id="lightBeer">
+        <div class="item">Corona — 90 грн <span class="favorite" onclick="addFavorite(event,'Corona')">❤</span></div>
+        <div class="item">Stella Artois — 80 грн <span class="favorite" onclick="addFavorite(event,'Stella Artois')">❤</span></div>
+      </div>
+      <div class="sub-btn dark" onclick="event.stopPropagation(); toggleSub('darkBeer')">Темне</div>
+      <div class="sub" id="darkBeer">
+        <div class="item">Guinness — 110 грн <span class="favorite" onclick="addFavorite(event,'Guinness')">❤</span></div>
+      </div>
+    </div>
+
+    <!-- Горілка -->
+    <div class="alc-btn vodka" onclick="toggleSub('vodka')">Горілка</div>
+    <div class="sub" id="vodka">
+      <div class="sub-btn classic" onclick="event.stopPropagation(); toggleSub('classicVodka')">Класична</div>
+      <div class="sub" id="classicVodka">
+        <div class="item">Nemiroff — 150 грн <span class="favorite" onclick="addFavorite(event,'Nemiroff')">❤</span></div>
+      </div>
+      <div class="sub-btn premium" onclick="event.stopPropagation(); toggleSub('premiumVodka')">Преміум</div>
+      <div class="sub" id="premiumVodka">
+        <div class="item">Absolut — 210 грн <span class="favorite" onclick="addFavorite(event,'Absolut')">❤</span></div>
+      </div>
+    </div>
+
+    <!-- Коньяк -->
+    <div class="alc-btn cognac" onclick="toggleSub('cognac')">Коньяк</div>
+    <div class="sub" id="cognac">
+      <div class="sub-btn vs" onclick="event.stopPropagation(); toggleSub('vs')">VS</div>
+      <div class="sub" id="vs">
+        <div class="item">Hennessy VS — 350 грн <span class="favorite" onclick="addFavorite(event,'Hennessy VS')">❤</span></div>
+      </div>
+      <div class="sub-btn vsop" onclick="event.stopPropagation(); toggleSub('vsop')">VSOP</div>
+      <div class="sub" id="vsop">
+        <div class="item">Martell VSOP — 430 грн <span class="favorite" onclick="addFavorite(event,'Martell VSOP')">❤</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== УЛЮБЛЕНЕ ===== -->
+<section class="favorites" id="favorites">
+<h2>Улюблене ❤️</h2>
+<div class="menu-list active" id="favorite-list"></div>
+</section>
+<!-- ===== ПРО НАС ===== -->
+<section class="about" id="about">
+  <h2>Про нас</h2>
+  <p>Mono Café — затишне місце для поціновувачів якості. Тут ви можете насолоджуватися ароматною кавою, свіжою випічкою та смачними стравами. У нас панує дружня атмосфера та любов до деталей.</p>
+</section>
+
+<!-- ===== ГРАФІК ===== -->
+<section class="working-hours" id="hours">
+  <h2>Графік роботи</h2>
+  <p>Пн–Пт: 08:00 – 20:00<br>Сб–Нд: 09:00 – 22:00</p>
+</section>
+
+<!-- ===== КОНТАКТИ ===== -->
+<section class="contacts" id="contacts">
+  <h2>Контакти</h2>
+  <p>📍 м. Київ<br>📞 +380 67 000 00 00<br>📧 mono.cafe@email.com</p>
+</section>
+
+<script>
+  // ===== МЕНЮ БУРГЕР =====
+  function toggleMenu() {
+    document.getElementById("main-nav").classList.toggle("active");
+  }
+
+  function toggleList(id) {
+    document.getElementById(id).classList.toggle("active");
+  }
+
+  function toggleSub(id) {
+    document.getElementById(id).classList.toggle("active");
+  }
+
+  // ===== УЛЮБЛЕНЕ =====
+  function addFavorite(event, name) {
+    event.stopPropagation();
+    const favList = document.getElementById("favorite-list");
+    const heart = event.target;
+    heart.classList.toggle("active");
+    const id = "fav-" + name.replace(/\s/g, '');
+
+    if (heart.classList.contains("active")) {
+      if (!document.getElementById(id)) {
+        const div = document.createElement("div");
+        div.className = "fav-item";
+        div.id = id;
+        div.innerHTML = `
+          <span>${name}</span>
+          <span class="favorite active" onclick="removeFavorite('${name}')">❤</span>
+        `;
+        favList.appendChild(div);
+      }
+    } else {
+      removeFavorite(name);
+    }
+  }
+
+  function removeFavorite(name) {
+    const id = "fav-" + name.replace(/\s/g, '');
+    const div = document.getElementById(id);
+    if (div) div.remove();
+    document.querySelectorAll(".favorite").forEach(h => {
+      if (h.getAttribute("onclick")?.includes(name)) {
+        h.classList.remove("active");
+      }
+    });
+  }
+</script>
+</body>
+  </html>
